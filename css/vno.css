@@ -6109,6 +6109,10 @@ pre code {
   font-size: 0.9em;
   color: #999;
 }
+.read-more .excerpt {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .intro {
   font-family: "ff-tisa-web-pro-1", "ff-tisa-web-pro-2", "Lucida Grande", "Hiragino Sans GB", "Hiragino Sans GB W3", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
   font-size: 1.2em;
@@ -6243,6 +6247,92 @@ i.fa.fa-spinner.fa-spin {
   margin: 0 auto;
   border-radius: 3px;
   text-align: center;
+}
+.project-promo {
+  margin: 4em 0 3.5em;
+  padding-top: 2em;
+  border-top: 1px solid #ddd;
+}
+.project-promo__header {
+  margin-bottom: 1.6em;
+}
+.project-promo__eyebrow {
+  margin: 0 0 0.65em;
+  color: #999;
+  font-size: 0.65em;
+  font-weight: bold;
+  letter-spacing: 0.16em;
+}
+.project-promo__header h2 {
+  margin: 0;
+  color: #333;
+  font-size: 1.35em;
+  line-height: 1.35;
+}
+.project-promo__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+.project-promo__card {
+  display: flex;
+  min-width: 0;
+  min-height: 190px;
+  padding: 1.35em 1.2em;
+  border-right: 1px solid #ddd;
+  flex-direction: column;
+  color: #333;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+.project-promo__card:first-child {
+  border-left: 1px solid #ddd;
+}
+.project-promo__card:hover,
+.project-promo__card:focus {
+  background: #f7fafc;
+  color: #333;
+  transform: translateY(-3px);
+}
+.project-promo__card:focus {
+  outline: 2px solid #4e97d8;
+  outline-offset: 3px;
+}
+.project-promo__index {
+  margin-bottom: 2.2em;
+  color: #999;
+  font-size: 0.6em;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+.project-promo__card strong {
+  display: block;
+  margin-bottom: 0.6em;
+  font-size: 1em;
+  line-height: 1.35;
+}
+.project-promo__description {
+  color: #777;
+  font-size: 0.76em;
+  line-height: 1.65;
+}
+.project-promo__link {
+  margin-top: auto;
+  padding-top: 1.2em;
+  color: #458fd2;
+  font-size: 0.72em;
+  font-weight: bold;
+}
+.project-promo__all {
+  display: inline-block;
+  margin-top: 1.25em;
+  color: #666;
+  font-size: 0.75em;
+  font-weight: bold;
+}
+.project-promo__all:hover {
+  color: #458fd2;
 }
 .post pre {
   width: 95%;
@@ -6827,6 +6917,36 @@ input[type="tel"]:-ms-input-placeholder {
   }
 }
 @media all and (max-width: 600px) {
+  .project-promo {
+    margin: 3em 0;
+    padding-top: 1.6em;
+  }
+  .project-promo__header h2 {
+    font-size: 1.15em;
+  }
+  .project-promo__grid {
+    grid-template-columns: 1fr;
+  }
+  .project-promo__card {
+    min-height: 0;
+    padding: 1.25em 1.15em;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+  }
+  .project-promo__card:first-child {
+    border-top: 0;
+  }
+  .project-promo__card:last-child {
+    border-bottom: 0;
+  }
+  .project-promo__index {
+    margin-bottom: 1.2em;
+  }
+  .project-promo__link {
+    margin-top: 0.9em;
+    padding-top: 0;
+  }
   .wechat-promo {
     margin: 3em 0 2.2em;
   }
@@ -6849,12 +6969,10 @@ input[type="tel"]:-ms-input-placeholder {
     height: 92px;
     overflow: hidden;
     border-radius: 10px;
+    background: url("../images/wechat-smart-concise.webp") left top/auto 92px no-repeat;
   }
   .wechat-promo__qr img {
-    display: block;
-    width: auto;
-    max-width: none;
-    height: 92px;
+    display: none;
   }
   .wechat-promo__copy p {
     margin: 0 0 4px;
