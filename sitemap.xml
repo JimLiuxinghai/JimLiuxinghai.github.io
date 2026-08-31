@@ -13,9 +13,6 @@
     <loc>https://blog.concitech.org/2015/05/18/string/</loc>
   </url>
   <url>
-    <loc>https://blog.concitech.org/2015/05/21/plan1/</loc>
-  </url>
-  <url>
     <loc>https://blog.concitech.org/2015/06/01/require/</loc>
   </url>
   <url>
@@ -34,9 +31,6 @@
     <loc>https://blog.concitech.org/2016/02/24/uniqueArr/</loc>
   </url>
   <url>
-    <loc>https://blog.concitech.org/2016/03/01/setTimeOut/</loc>
-  </url>
-  <url>
     <loc>https://blog.concitech.org/2016/03/05/position/</loc>
   </url>
   <url>
@@ -46,13 +40,7 @@
     <loc>https://blog.concitech.org/2016/03/10/react/</loc>
   </url>
   <url>
-    <loc>https://blog.concitech.org/2016/03/11/fs/</loc>
-  </url>
-  <url>
     <loc>https://blog.concitech.org/2016/03/27/react-props/</loc>
-  </url>
-  <url>
-    <loc>https://blog.concitech.org/2016/04/03/event/</loc>
   </url>
   <url>
     <loc>https://blog.concitech.org/2016/04/08/mongoose-bug/</loc>
@@ -76,16 +64,7 @@
     <loc>https://blog.concitech.org/2016/07/16/iterm2/</loc>
   </url>
   <url>
-    <loc>https://blog.concitech.org/2016/08/19/nginxlog/</loc>
-  </url>
-  <url>
-    <loc>https://blog.concitech.org/2016/08/19/write-blog/</loc>
-  </url>
-  <url>
     <loc>https://blog.concitech.org/2016/10/23/npm/</loc>
-  </url>
-  <url>
-    <loc>https://blog.concitech.org/2016/11/15/flag/</loc>
   </url>
   <url>
     <loc>https://blog.concitech.org/2016/11/21/Template-literals/</loc>
@@ -109,9 +88,6 @@
     <loc>https://blog.concitech.org/2017/02/09/css/</loc>
   </url>
   <url>
-    <loc>https://blog.concitech.org/2017/02/16/foundation/</loc>
-  </url>
-  <url>
     <loc>https://blog.concitech.org/2017/02/16/window-location/</loc>
   </url>
   <url>
@@ -128,9 +104,6 @@
   </url>
   <url>
     <loc>https://blog.concitech.org/2017/06/05/mysql/</loc>
-  </url>
-  <url>
-    <loc>https://blog.concitech.org/2017/06/07/mysql-index/</loc>
   </url>
   <url>
     <loc>https://blog.concitech.org/2017/06/08/feerr/</loc>
@@ -152,12 +125,6 @@
   </url>
   <url>
     <loc>https://blog.concitech.org/2017/10/19/download/</loc>
-  </url>
-  <url>
-    <loc>https://blog.concitech.org/2017/11/04/auth/</loc>
-  </url>
-  <url>
-    <loc>https://blog.concitech.org/2017/12/08/wxapp/</loc>
   </url>
   <url>
     <loc>https://blog.concitech.org/2017/12/12/cors/</loc>
