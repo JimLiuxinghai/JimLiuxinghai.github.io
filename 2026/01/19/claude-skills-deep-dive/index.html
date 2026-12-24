@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     
-    <title>Claude Agent Skills：第一性原理深度解析（译） | Jimliu</title>
+    <title>Claude Agent Skills 工作原理（译）——从 SKILL.md 到工具调用 | Jimliu</title>
     <meta name="renderer" content="webkit">
     <meta name="HandheldFriendly" content="True">
     <meta name="MobileOptimized" content="320">
@@ -12,19 +12,19 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
-    <meta name="description" content="一只刚上路的前端程序猿">
+    <meta name="description" content="这篇 First Principles Deep Dive 中文译文以 skill-creator 和 internal-comms 为例，解释 Claude 如何发现技能、加载 SKILL.md、注入上下文，以及工具权限如何影响脚本执行。">
 
     
     <meta name="robots" content="index, follow">
     
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Claude Agent Skills：第一性原理深度解析（译） | Jimliu">
-    <meta name="twitter:description" content="一只刚上路的前端程序猿">
+    <meta name="twitter:title" content="Claude Agent Skills 工作原理（译）——从 SKILL.md 到工具调用 | Jimliu">
+    <meta name="twitter:description" content="这篇 First Principles Deep Dive 中文译文以 skill-creator 和 internal-comms 为例，解释 Claude 如何发现技能、加载 SKILL.md、注入上下文，以及工具权限如何影响脚本执行。">
 
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Claude Agent Skills：第一性原理深度解析（译） | Jimliu">
-    <meta property="og:description" content="一只刚上路的前端程序猿">
+    <meta property="og:title" content="Claude Agent Skills 工作原理（译）——从 SKILL.md 到工具调用 | Jimliu">
+    <meta property="og:description" content="这篇 First Principles Deep Dive 中文译文以 skill-creator 和 internal-comms 为例，解释 Claude 如何发现技能、加载 SKILL.md、注入上下文，以及工具权限如何影响脚本执行。">
 
     
     <meta name="author" content="刘星海">
@@ -178,11 +178,12 @@
       </span> 
    
     </div>
-    <h1 class="post-title">Claude Agent Skills：第一性原理深度解析（译）</h1>
+    <h1 class="post-title">Claude Agent Skills 工作原理（译）——从 SKILL.md 到工具调用</h1>
   </header>
 
   <section class="post">
-    <p><a href="https://leehanchung.github.io/blogs/2025/10/26/claude-skills-deep-dive/" target="_blank" rel="noopener">原文链接：Claude Agent Skills: A First Principles Deep Dive</a></p>
+    <p><strong>导读</strong>　Claude 如何从一组技能里选中一个？先看技能描述，再看选中后加载的 SKILL.md，最后看执行步骤需要哪些工具权限。排查技能没有触发、触发后没有执行这两类问题，可以从这三个环节入手。</p>
+<p><a href="https://concitech.org/topics/claude-code" target="_blank" rel="noopener">Claude Code 专题</a> · <a href="https://leehanchung.github.io/blogs/2025/10/26/claude-skills-deep-dive/" target="_blank" rel="noopener">原文链接：Claude Agent Skills: A First Principles Deep Dive</a></p>
 <p>Claude 的 Agent Skills 系统是一套复杂的、基于提示词的“元工具”架构，通过注入专用指令来扩展 LLM 的能力。与传统的函数调用或代码执行不同，skills 通过<strong>提示词扩展</strong>与<strong>上下文修改</strong>来影响 Claude 处理后续请求的方式，而不是编写可执行代码。</p>
 <p>这篇深度解析从第一性原理拆解 Claude 的 Agent Skills 系统，记录了名为 “Skill” 的工具作为元工具、负责把领域提示词注入对话上下文的架构。我们会以 skill-creator 与 internal-comms 两个技能为案例，走完整生命周期，从文件解析、API 请求结构，一直到 Claude 的决策过程。</p>
 <h1 id="Claude-Agent-Skills-概览"><a href="#Claude-Agent-Skills-概览" class="headerlink" title="Claude Agent Skills 概览"></a>Claude Agent Skills 概览</h1><p>Claude 使用 Skills 来提升执行特定任务的效果。Skills 以文件夹形式定义，包含指令、脚本与资源，Claude 会按需加载。Claude 通过<strong>声明式、基于提示词的机制</strong>发现并调用技能。模型（Claude）会根据系统提示词中提供的技能文字描述来决定是否调用技能；在代码层面<strong>没有算法化的技能选择或 AI 意图检测</strong>。决策完全发生在 Claude 的推理过程中，依据技能描述做匹配。</p>
@@ -645,7 +646,7 @@ contextModifier(context) {
             
 <section class="post-comments">
   <!-- 多说评论框 start -->
-  <div class="ds-thread" data-thread-key="https://blog.concitech.org/2026/01/19/claude-skills-deep-dive/" data-title="Claude Agent Skills：第一性原理深度解析（译）" data-url="https://blog.concitech.org/2026/01/19/claude-skills-deep-dive/"></div>
+  <div class="ds-thread" data-thread-key="https://blog.concitech.org/2026/01/19/claude-skills-deep-dive/" data-title="Claude Agent Skills 工作原理（译）——从 SKILL.md 到工具调用" data-url="https://blog.concitech.org/2026/01/19/claude-skills-deep-dive/"></div>
   <!-- 多说评论框 end -->
   <!-- 多说公共JS代码 start (一个网页只需插入一次) -->
   <script type="text/javascript">
